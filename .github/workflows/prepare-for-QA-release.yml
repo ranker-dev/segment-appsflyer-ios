@@ -3,8 +3,12 @@ name: pre-release
 on:
   workflow_call:
 
+permissions:
+  contents: read
 jobs:
   Change-HardCoded-Version:
+    permissions:
+      contents: write
     name: Pre Release
     runs-on: macos-latest
     steps:

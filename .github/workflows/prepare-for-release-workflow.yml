@@ -8,8 +8,12 @@ on:
       - 'master'
       # - 'dev/add-release-workflow'
 
+permissions:
+  contents: read
 jobs:
   Prepare-Plugin-For-Production:
+    permissions:
+      contents: write
     if: startsWith(github.head_ref, 'releases/')
     name: Prepare for production after testing the plugin
     runs-on: macos-latest

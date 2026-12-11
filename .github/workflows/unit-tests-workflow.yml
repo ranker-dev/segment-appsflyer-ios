@@ -5,6 +5,8 @@ on:
         - 'master'
         - 'releases/**'
   workflow_call:      
+permissions:
+  contents: read
 jobs:
   Tests:
     runs-on: macos-12
