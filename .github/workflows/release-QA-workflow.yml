@@ -6,6 +6,8 @@ on:
     branches:
       - releases/[0-9]+.x.x/[0-9]+.[0-9]+.x/[0-9]+.[0-9]+.[0-9]+-rc[0-9]+  
 
+permissions:
+  contents: read
 jobs:
   Check-If-ReleaseNotes-Pushed:
     runs-on: ubuntu-latest
@@ -26,6 +28,8 @@ jobs:
     uses: ./.github/workflows/unit-tests-workflow.yml
 
   Deploy-Locally-To-QA:
+    permissions:
+      contents: write
     needs: [Run-Unit-Tests,Check-If-ReleaseNotes-Pushed]
     if: needs.Check-If-ReleaseNotes-Pushed.outputs.answer == 'false'
     uses: ./.github/workflows/prepare-for-QA-release.yml

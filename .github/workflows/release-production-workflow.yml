@@ -8,8 +8,12 @@ on:
       - 'master'
       # - 'dev/add-release-workflow'
 
+permissions:
+  contents: read
 jobs:
   Deploy-To-Production:
+    permissions:
+      contents: write
     if: github.event.pull_request.merged == true && startsWith(github.head_ref, 'releases/')
     runs-on: macos-latest
     steps:
